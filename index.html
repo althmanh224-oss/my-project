@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
 <title>Kuwaiti</title>
 
 <style>
@@ -14,890 +15,173 @@
 }
 
 body{
-  background:
-    radial-gradient(circle at 50% -10%,#17376b 0,#071426 35%,#02060d 75%);
-  color:#fff;
+  background:#071426;
+  color:white;
   min-height:100vh;
 }
 
-.app{
-  max-width:700px;
-  margin:auto;
-  padding-bottom:110px;
-}
-
-/* HEADER */
-
-.header{
-  height:100px;
-  padding:0 24px;
-  display:flex;
-  align-items:center;
-  gap:18px;
-  border-bottom:1px solid rgba(212,170,45,.18);
-  background:rgba(2,7,15,.88);
-  backdrop-filter:blur(18px);
-}
-
-.menu{
-  font-size:34px;
-  color:#dcb33e;
-  cursor:pointer;
-}
-
-.brand{
-  flex:1;
+header{
+  background:#0d1f35;
+  padding:22px 18px;
   text-align:center;
-  direction:ltr;
-  font-size:31px;
-  font-weight:800;
-  letter-spacing:.5px;
-  color:#f2c84b;
-  text-shadow:0 0 18px rgba(242,200,75,.2);
+  border-bottom:1px solid #24415f;
 }
 
-.logo{
-  width:62px;
-  height:62px;
+header h1{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+header p{
+  color:#9fb3c8;
+}
+
+.container{
+  padding:20px;
+  max-width:600px;
+  margin:auto;
+}
+
+.card{
+  background:#10263f;
+  border:1px solid #24415f;
   border-radius:18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:34px;
-  font-weight:bold;
-  color:#f5ca43;
-  border:1px solid #b98c22;
-  background:linear-gradient(145deg,#101e35,#020817);
-  box-shadow:
-    inset 0 0 20px rgba(255,204,65,.08),
-    0 8px 25px rgba(0,0,0,.35);
+  padding:20px;
+  margin-bottom:18px;
 }
 
-/* PAGE */
-
-.page{
-  display:none;
-  padding:24px 20px;
-}
-
-.page.active{
-  display:block;
-}
-
-/* BALANCE CARD */
-
-.balance-card{
-  position:relative;
-  overflow:hidden;
-  padding:30px 25px 25px;
-  border-radius:30px;
-  border:1px solid rgba(74,139,255,.5);
-  background:
-    linear-gradient(145deg,
-      rgba(18,69,151,.95),
-      rgba(5,25,62,.98) 55%,
-      rgba(3,11,25,.98));
-  box-shadow:
-    0 20px 45px rgba(0,0,0,.4),
-    inset 0 1px rgba(255,255,255,.08);
-}
-
-.balance-card:before{
-  content:"";
-  position:absolute;
-  width:260px;
-  height:260px;
-  border-radius:50%;
-  background:rgba(34,112,255,.18);
-  filter:blur(50px);
-  top:-130px;
-  left:-70px;
-}
-
-.balance-title{
-  position:relative;
-  color:#aebbd0;
-  font-size:18px;
-  margin-bottom:10px;
+.card h2{
+  margin-bottom:15px;
+  font-size:21px;
 }
 
 .balance{
-  position:relative;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  direction:ltr;
-}
-
-.balance-number{
-  font-size:66px;
-  font-weight:800;
-  letter-spacing:-2px;
-}
-
-.usd{
-  color:#a9b6c9;
-  text-align:right;
-  margin-top:-6px;
-}
-
-.currency{
-  color:#e7bd42;
-  font-size:24px;
-  font-weight:bold;
-  direction:rtl;
-}
-
-.action-row{
-  position:relative;
-  display:flex;
-  gap:12px;
-  margin-top:25px;
-}
-
-.action-btn{
-  flex:1;
-  height:68px;
-  border-radius:20px;
-  font-size:22px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.action-btn:active{
-  transform:scale(.97);
-}
-
-.deposit{
-  border:1px solid #f3c743;
-  color:#171108;
-  background:linear-gradient(135deg,#ffe16a,#dcae27);
-  box-shadow:0 8px 25px rgba(219,174,37,.18);
-}
-
-.withdraw{
-  border:1px solid #3477d6;
-  color:#fff;
-  background:linear-gradient(135deg,#1454ad,#071d46);
-}
-
-/* WALLET */
-
-.wallet-box{
-  margin-top:20px;
-  padding:22px;
-  border-radius:25px;
-  background:rgba(7,18,34,.88);
-  border:1px solid rgba(51,103,166,.55);
-  box-shadow:0 15px 30px rgba(0,0,0,.2);
-}
-
-.wallet-title{
-  color:#e5bc42;
-  font-size:19px;
-  margin-bottom:13px;
-}
-
-.wallet-row{
-  display:flex;
-  gap:10px;
-  direction:ltr;
-}
-
-.wallet-address{
-  flex:1;
-  min-width:0;
-  padding:16px 13px;
-  border-radius:15px;
-  background:#020812;
-  border:1px solid #18365e;
-  color:#aebbd0;
-  font-size:14px;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-
-.copy-btn{
-  border:1px solid #b88d25;
-  border-radius:15px;
-  background:linear-gradient(145deg,#152b4d,#09172b);
-  color:#efc447;
-  padding:0 20px;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-/* SECTION */
-
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:30px 5px 15px;
-}
-
-.section-head h2{
-  font-size:26px;
-}
-
-.section-head span{
-  color:#d8ae36;
-  font-size:15px;
-}
-
-/* TRANSACTIONS */
-
-.transaction{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px;
-  margin-bottom:12px;
-  border-radius:20px;
-  background:linear-gradient(145deg,#091a32,#050d19);
-  border:1px solid #16375e;
-}
-
-.trans-name{
-  font-size:19px;
-  margin-bottom:5px;
-}
-
-.trans-value{
-  direction:ltr;
-  color:#16d894;
-  font-size:16px;
-}
-
-.trans-icon{
-  width:52px;
-  height:52px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#21db96;
-  background:#073b30;
-  border:1px solid #0b6d55;
-  font-size:25px;
-}
-
-/* OFFERS */
-
-.offers-title{
   font-size:32px;
-  color:#f0c443;
-  margin-bottom:20px;
-}
-
-.offer{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:20px;
-  margin-bottom:14px;
-  border-radius:23px;
-  border:1px solid #244c7b;
-  background:
-    linear-gradient(145deg,#0b203d,#040c18);
-  box-shadow:0 12px 25px rgba(0,0,0,.25);
-}
-
-.offer-amount{
-  direction:ltr;
-  color:#f1c744;
-  font-size:30px;
-  font-weight:800;
-}
-
-.offer-text{
-  color:#9eabc0;
-  margin-top:5px;
-}
-
-.offer-btn{
-  border:1px solid #d2a62e;
-  border-radius:13px;
-  padding:12px 17px;
-  background:linear-gradient(145deg,#f6d15b,#bc8e20);
-  color:#111;
   font-weight:bold;
-  cursor:pointer;
-}
-
-/* INNER PAGES */
-
-.back-btn{
-  border:1px solid #315e91;
-  border-radius:14px;
-  padding:11px 18px;
-  background:#091a31;
-  color:#fff;
-  font-size:17px;
-  cursor:pointer;
-  margin-bottom:22px;
-}
-
-.inner-title{
-  color:#efc344;
-  font-size:31px;
-  margin-bottom:20px;
-}
-
-.form-box{
-  padding:24px;
-  border-radius:24px;
-  background:#071427;
-  border:1px solid #1b416d;
-}
-
-.form-box input{
-  width:100%;
-  padding:17px;
-  margin-bottom:15px;
-  border-radius:14px;
-  border:1px solid #21476f;
-  outline:none;
-  background:#020811;
-  color:#fff;
-  font-size:18px;
-}
-
-.confirm{
-  width:100%;
-  padding:17px;
-  border:1px solid #d4a82f;
-  border-radius:15px;
-  background:linear-gradient(145deg,#f4cf57,#bd8f21);
-  color:#111;
-  font-size:20px;
-  font-weight:bold;
-}
-
-/* BOTTOM NAV */
-
-.bottom-nav{
-  position:fixed;
-  z-index:100;
-  bottom:12px;
-  left:50%;
-  transform:translateX(-50%);
-  width:calc(100% - 25px);
-  max-width:660px;
-  height:78px;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  border-radius:28px;
-  background:rgba(5,15,28,.94);
-  border:1px solid #1b4169;
-  box-shadow:
-    0 15px 40px rgba(0,0,0,.55),
-    inset 0 1px rgba(255,255,255,.05);
-  backdrop-filter:blur(20px);
-}
-
-.nav-item{
-  min-width:60px;
+  color:#35d07f;
   text-align:center;
-  color:#7d8ba0;
-  font-size:12px;
+  margin:15px 0;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #355675;
+  background:#071426;
+  color:white;
+  font-size:16px;
+  margin-bottom:12px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:#1683ff;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  margin-top:8px;
   cursor:pointer;
 }
 
-.nav-icon{
-  font-size:25px;
-  margin-bottom:4px;
+button:active{
+  transform:scale(.98);
 }
 
-.nav-item.active{
-  color:#efc444;
+button.red{
+  background:#d83a4a;
 }
 
-.nav-item.active .nav-icon{
-  text-shadow:0 0 15px rgba(239,196,68,.5);
+.wallet{
+  background:#071426;
+  border-radius:12px;
+  padding:14px;
+  margin-top:12px;
+  word-break:break-all;
+  color:#8fd3ff;
 }
 
-/* TOAST */
-
-.toast{
-  position:fixed;
-  z-index:999;
-  top:25px;
-  left:50%;
-  transform:translateX(-50%);
+.hidden{
   display:none;
-  padding:14px 24px;
-  border-radius:14px;
-  background:#102b4d;
-  border:1px solid #d0a32d;
-  color:#fff;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+
+.message{
+  text-align:center;
+  margin-top:12px;
+  color:#9fb3c8;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
-<header class="header">
-  <div class="menu">☰</div>
-  <div class="brand">Kuwaiti</div>
-  <div class="logo">K</div>
+<header>
+  <h1>🇰🇼 Kuwaiti</h1>
+  <p>تطبيق المحفظة</p>
 </header>
 
-<!-- HOME -->
-<section id="home" class="page active">
+<div class="container">
 
-<div class="balance-card">
+  <div class="card">
+    <h2>الرصيد</h2>
+    <div class="balance" id="balance">0.00</div>
+    <p class="message">الرصيد الحالي</p>
+  </div>
 
-  <div class="balance-title">الرصيد الحالي</div>
+  <div class="card">
+    <h2>المحفظة</h2>
 
-  <div class="balance">
-
-    <div>
-      <div class="balance-number" id="balance">0.00</div>
-      <div class="usd">USD</div>
+    <div class="wallet" id="wallet">
+      لم يتم إنشاء محفظة بعد
     </div>
 
-    <div class="currency">دولار</div>
-
-  </div>
-
-  <div class="action-row">
-
-    <button class="action-btn withdraw"
-      onclick="openPage('withdraw')">
-      سحب ↑
+    <button onclick="createWallet()">
+      إنشاء محفظة
     </button>
 
-    <button class="action-btn deposit"
-      onclick="openPage('deposit')">
-      إيداع ↓
+    <button onclick="copyWallet()">
+      نسخ عنوان المحفظة
     </button>
-
   </div>
 
-</div>
+  <div class="card">
+    <h2>إضافة رصيد</h2>
 
-<div class="wallet-box">
+    <input
+      id="amount"
+      type="number"
+      placeholder="أدخل المبلغ"
+      min="0"
+    >
 
-  <div class="wallet-title">عنوان المحفظة</div>
-
-  <div class="wallet-row">
-
-    <div class="wallet-address" id="walletAddress">
-      TDrtuPAKCpZNwofriDMbvZ9MuFsiytVnRC
-    </div>
-
-    <button class="copy-btn" onclick="copyWallet()">
-      نسخ
+    <button onclick="addMoney()">
+      إضافة الرصيد
     </button>
+  </div>
 
+  <div class="card">
+    <h2>خصم من الرصيد</h2>
+
+    <input
+      id="withdraw"
+      type="number"
+      placeholder="أدخل المبلغ"
+      min="0"
+    >
+
+    <button class="red" onclick="withdrawMoney()">
+      خصم
+    </button>
   </div>
 
 </div>
-
-<div class="section-head">
-  <h2>آخر العمليات</h2>
-  <span>سجل العمليات</span>
-</div>
-
-<div id="transactions">
-
-<div class="transaction">
-
-  <div>
-    <div class="trans-name">إيداع</div>
-    <div class="trans-value">USD 0.00+</div>
-  </div>
-
-  <div class="trans-icon">↓</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- OFFERS -->
-<section id="offers" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="offers-title">العروض</div>
-
-<div class="offer">
-  <div>
-    <div class="offer-amount">$30</div>
-    <div class="offer-text">عرض خاص</div>
-  </div>
-  <button class="offer-btn">اختيار</button>
-</div>
-
-<div class="offer">
-  <div>
-    <div class="offer-amount">$50</div>
-    <div class="offer-text">عرض خاص</div>
-  </div>
-  <button class="offer-btn">اختيار</button>
-</div>
-
-<div class="offer">
-  <div>
-    <div class="offer-amount">$100</div>
-    <div class="offer-text">عرض خاص</div>
-  </div>
-  <button class="offer-btn">اختيار</button>
-</div>
-
-<div class="offer">
-  <div>
-    <div class="offer-amount">$200</div>
-    <div class="offer-text">عرض خاص</div>
-  </div>
-  <button class="offer-btn">اختيار</button>
-</div>
-
-<div class="offer">
-  <div>
-    <div class="offer-amount">$300</div>
-    <div class="offer-text">عرض خاص</div>
-  </div>
-  <button class="offer-btn">اختيار</button>
-</div>
-
-</section>
-
-
-<!-- DEPOSIT -->
-<section id="deposit" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="inner-title">إيداع</div>
-
-<div class="form-box">
-
-<input
-type="number"
-id="depositAmount"
-placeholder="أدخل المبلغ بالدولار">
-
-<button class="confirm" onclick="depositMoney()">
-تأكيد الإيداع
-</button>
-
-</div>
-
-</section>
-
-
-<!-- WITHDRAW -->
-<section id="withdraw" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="inner-title">سحب</div>
-
-<div class="form-box">
-
-<input
-type="number"
-id="withdrawAmount"
-placeholder="أدخل المبلغ بالدولار">
-
-<button class="confirm" onclick="withdrawMoney()">
-تأكيد السحب
-</button>
-
-</div>
-
-</section>
-
-
-<!-- REPORTS -->
-<section id="reports" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="inner-title">التقارير</div>
-
-<div class="form-box">
-لا توجد تقارير جديدة حاليًا.
-</div>
-
-</section>
-
-
-<!-- WALLET -->
-<section id="wallet" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="inner-title">محفظتي</div>
-
-<div class="wallet-box">
-
-<div class="wallet-title">
-عنوان المحفظة
-</div>
-
-<div class="wallet-row">
-
-<div class="wallet-address">
-TDrtuPAKCpZNwofriDMbvZ9MuFsiytVnRC
-</div>
-
-<button class="copy-btn" onclick="copyWallet()">
-نسخ
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ACCOUNT -->
-<section id="account" class="page">
-
-<button class="back-btn" onclick="openPage('home')">
-← رجوع
-</button>
-
-<div class="inner-title">حسابي</div>
-
-<div class="form-box">
-
-<p style="color:#aebbd0;font-size:18px;margin-bottom:20px">
-حالة المحفظة
-</p>
-
-<button class="confirm" onclick="connectWallet()">
-ربط المحفظة
-</button>
-
-</div>
-
-</section>
-
-</div>
-
-
-<!-- BOTTOM NAV -->
-
-<nav class="bottom-nav">
-
-<div class="nav-item active"
-onclick="openPage('home')">
-<div class="nav-icon">⌂</div>
-الرئيسية
-</div>
-
-<div class="nav-item"
-onclick="openPage('offers')">
-<div class="nav-icon">★</div>
-العروض
-</div>
-
-<div class="nav-item"
-onclick="openPage('reports')">
-<div class="nav-icon">◷</div>
-التقارير
-</div>
-
-<div class="nav-item"
-onclick="openPage('wallet')">
-<div class="nav-icon">▣</div>
-محفظتي
-</div>
-
-<div class="nav-item"
-onclick="openPage('account')">
-<div class="nav-icon">♙</div>
-حسابي
-</div>
-
-</nav>
-
-<div class="toast" id="toast"></div>
-
 
 <script>
 
-let balance = 0;
+let balance = Number(localStorage.getItem("balance") || 0);
 
-const walletAddress =
-"TDrtuPAKCpZNwofriDMbvZ9MuFsiytVnRC";
-
-
-function openPage(page){
-
-document.querySelectorAll(".page")
-.forEach(p => p.classList.remove("active"));
-
-document.getElementById(page)
-.classList.add("active");
-
-window.scrollTo(0,0);
-
-}
-
-
-function updateBalance(){
-
-document.getElementById("balance")
-.textContent = balance.toFixed(2);
-
-}
-
-
-function depositMoney(){
-
-const input =
-document.getElementById("depositAmount");
-
-const amount = Number(input.value);
-
-if(!amount || amount <= 0){
-showToast("أدخل مبلغ صحيح");
-return;
-}
-
-balance += amount;
-
-updateBalance();
-
-addTransaction("إيداع",amount,true);
-
-input.value="";
-
-showToast("تم الإيداع بنجاح");
-
-openPage("home");
-
-}
-
-
-function withdrawMoney(){
-
-const input =
-document.getElementById("withdrawAmount");
-
-const amount = Number(input.value);
-
-if(!amount || amount <= 0){
-showToast("أدخل مبلغ صحيح");
-return;
-}
-
-if(amount > balance){
-showToast("الرصيد غير كافٍ");
-return;
-}
-
-balance -= amount;
-
-updateBalance();
-
-addTransaction("سحب",amount,false);
-
-input.value="";
-
-showToast("تم السحب بنجاح");
-
-openPage("home");
-
-}
-
-
-function addTransaction(name,amount,isDeposit){
-
-const box =
-document.getElementById("transactions");
-
-const item =
-document.createElement("div");
-
-item.className="transaction";
-
-item.innerHTML=`
-
-<div>
-<div class="trans-name">${name}</div>
-<div class="trans-value">
-USD ${amount.toFixed(2)}${isDeposit ? "+" : "-"}
-</div>
-</div>
-
-<div class="trans-icon">
-${isDeposit ? "↓" : "↑"}
-</div>
-
-`;
-
-box.prepend(item);
-
-}
-
-
-function copyWallet(){
-
-if(navigator.clipboard){
-
-navigator.clipboard.writeText(walletAddress)
-.then(()=>{
-showToast("تم نسخ عنوان المحفظة");
-});
-
-}else{
-
-showToast("تعذر النسخ");
-
-}
-
-}
-
-
-function connectWallet(){
-
-showToast("المحفظة متصلة");
-
-}
-
-
-function showToast(message){
-
-const toast =
-document.getElementById("toast");
-
-toast.textContent=message;
-toast.style.display="block";
-
-setTimeout(()=>{
-toast.style.display="none";
-},2500);
-
-}
-
-</script>
-
-</body>
-</html>
+let wallet
